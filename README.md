@@ -1,36 +1,102 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Quiz Optimizer
 
-## Getting Started
+A full-stack quiz optimization system built using Next.js, TypeScript and Supabase.
 
-First, run the development server:
+---
+
+## Features
+
+- Dynamic quiz loading
+- Multiple-choice questions
+- Automatic score calculation
+- Dynamic routing
+- Supabase database integration
+- Dynamic Programming optimization using the 0/1 Knapsack algorithm
+
+---
+
+## Technologies Used
+
+- Next.js
+- React
+- TypeScript
+- Supabase
+- Dynamic Programming
+
+---
+
+## Dynamic Programming Approach
+
+The application uses the 0/1 Knapsack algorithm to select the optimal set of questions that maximizes total score while remaining within a user-defined time limit.
+
+The optimization feature treats each question as an item with:
+
+- Score (value)
+- Time Required (weight)
+
+The system uses the 0/1 Knapsack algorithm to maximize total score while keeping the total time within the selected time limit.
+
+---
+
+## Database Design
+
+### Database Schema
+
+![Database Schema](Screenshots/Database.png)
+
+Tables:
+
+- quizzes
+- questions
+- options
+
+Relationships:
+
+- One quiz has many questions
+- One question has many options
+- One option is marked as correct
+
+---
+
+## Application Screenshots
+
+### Home Page
+
+![Home Page](Screenshots/Home-page.png)
+
+### Quiz Page
+
+![Quiz Page](Screenshots/Quiz.png)
+
+### Optimization Result
+
+![Optimization Result](Screenshots/Optimization.png)
+
+---
+
+## Development Notes
+
+This project was designed, implemented, tested, and documented within approximately 4 hours as part of a time-constrained technical assessment.
+
+Given the limited development window, priority was placed on:
+
+- Core application functionality
+- Database design and integration
+- Dynamic Programming implementation
+- API development
+- End-to-end user workflow
+
+The primary objective was to deliver a fully functional solution that satisfies the assessment requirements while maintaining clean and understandable code.
+
+## Installation
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Author
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Chanara Wickramasinghe

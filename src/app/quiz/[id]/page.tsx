@@ -1,31 +1,31 @@
 import { supabase } from "@/lib/supabase";
+import QuizClient from "./QuizClient";
 
 export default async function QuizPage({
-  params,
+    params,
 }: {
-  params: Promise<{ id: string }>;
+    params: Promise<{ id: string }>;
 }) {
-  const { id } = await params;
-  
-  const { data: questions, error } = await supabase
-    .from("questions")
-    .select("*")
-    .eq("quiz_id", Number(id));
+    const { id } = await params;
 
-  console.log("QUESTIONS:", questions);
-  console.log("ERROR:", error);
+    const { data: questions, error } = await supabase
+        .from("questions")
+        .select(`
+  id,
+  question_text,
+  score,
+  time_required,
+  options (
+    id,
+    option_text,
+    is_correct
+  )
+`)
+        .eq("quiz_id", Number(id));
 
-  return (
-    <main>
-      <h1>Quiz Questions</h1>
+    if (error) {
+        return <div>Error: {error.message}</div>;
+    }
 
-      {error && <p>Error: {error.message}</p>}
-
-      {questions?.map((question) => (
-        <div key={question.id}>
-          <h3>{question.question_text}</h3>
-        </div>
-      ))}
-    </main>
-  );
+    return <QuizClient questions={questions || []} />;
 }
