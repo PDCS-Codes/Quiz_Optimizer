@@ -1,4 +1,5 @@
 import { supabase } from "@/lib/supabase";
+import Link from "next/link";
 
 export default async function Home() {
   const { data: quizzes } = await supabase
@@ -22,9 +23,9 @@ export default async function Home() {
           <h2>{quiz.title}</h2>
           <p>{quiz.description}</p>
 
-          <button>
-            Start Quiz
-          </button>
+          <Link href={`/quiz/${quiz.id}`}>
+            <button>Start Quiz</button>
+          </Link>
         </div>
       ))}
     </main>
