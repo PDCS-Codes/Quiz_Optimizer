@@ -38,6 +38,34 @@ The system uses the 0/1 Knapsack algorithm to maximize total score while keeping
 
 ---
 
+## API Documentation
+
+### Optimize Question Set
+
+**Endpoint**
+
+```http
+POST /api/optimize
+```
+
+**Request Body**
+
+```json
+{
+  "timeLimit": 15,
+  "questions": [...]
+}
+```
+
+**Response**
+
+```json
+{
+  "maxScore": 30,
+  "selectedQuestions": [...]
+}
+```
+
 ## Database Design
 
 ### Database Schema
